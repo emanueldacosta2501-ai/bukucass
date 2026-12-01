@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Buku Cass - Manajemen Keuangan Bisnis</title>
+  <style>
+    :root {
+      --bg-dark: #050a14;
+      --bg-card: rgba(11, 22, 42, 0.9);
+      --bg-card-solid: #0c182e;
+      --blue-primary: #1d74f5;
+      --blue-glow: #38bdf8;
+      --white: #ffffff;
+      --text-muted: #94a3b8;
+      --green: #10b981;
+      --red: #ef4444;
+      --gold: #fbbf24;
+      --border: rgba(56, 189, 248, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #0d2042 0%, var(--bg-dark) 78%);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 48px;
+      min-height: 100vh;
+    }
+
+    /* Top Bar Bahasa */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      background: rgba(7, 15, 30, 0.88);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: var(--white);
+    }
+
+    .brand-badge span.dollar-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-glow));
+      color: var(--white);
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+    }
+
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-box label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .lang-select {
+      background: #0f2347;
+      color: var(--white);
+      border: 1px solid var(--blue-glow);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* Halaman */
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HALAMAN 1: WELCOME */
+    .welcome-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(29, 116, 245, 0.14);
+      backdrop-filter: blur(10px);
+      margin-top: 8px;
+    }
+
+    .glow-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(29, 116, 245, 0.22);
+      border: 1px solid var(--blue-glow);
+      color: var(--blue-glow);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+    }
+
+    .welcome-title {
+      font-size: 25px;
+      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .info-box {
+      background: rgba(6, 14, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--blue-glow);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .info-box.income-info { border-left-color: var(--green); }
+    .info-box.expense-info { border-left-color: var(--red); }
+
+    .info-box h3 {
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .info-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1d74f5, #0ea5e9);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(29, 116, 245, 0.55);
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* HALAMAN 2: KATEGORI BISNIS */
+    .section-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .section-header h2 { font-size: 20px; margin-bottom: 6px; }
+    .section-header p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .global-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sum-mini {
+      background: rgba(5, 11, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .sum-mini span { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .sum-mini strong { font-size: 12px; word-break: break-word; }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 12px;
+      text-align: left;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cat-card:active { transform: scale(0.97); border-color: var(--blue-glow); }
+    .cat-icon { font-size: 28px; margin-bottom: 8px; }
+    .cat-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .cat-balance {
+      font-size: 11px;
+      color: var(--blue-glow);
+      font-weight: 600;
+      background: rgba(29, 116, 245, 0.16);
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .nav-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back-small {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-open-table {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border: 1px solid var(--blue-glow);
+      color: var(--white);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.45);
+    }
+
+    /* HALAMAN 3: DETAIL KATEGORI BISNIS */
+    .biz-banner {
+      background: linear-gradient(135deg, #0d234a, #09152b);
+      border: 1px solid var(--blue-glow);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 20px rgba(29, 116, 245, 0.22);
+    }
+
+    .biz-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .biz-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .biz-title-left span { font-size: 28px; }
+    .biz-title-left h2 { font-size: 19px; font-weight: 800; }
+
+    .capacity-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .biz-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(4, 9, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box small { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .stat-box strong { font-size: 13px; display: block; }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-blue { color: var(--blue-glow); }
+
+    .tab-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(11, 22, 42, 0.88);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active-income {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: var(--white);
+      border-color: #34d399;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+    }
+
+    .tab-btn.active-expense {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: var(--white);
+      border-color: #f87171;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+    }
+
+    .form-card {
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-card h3 {
+      font-size: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #060d1c;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--white);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--blue-glow); }
+    .form-control::placeholder { color: #64748b; font-size: 12.5px; }
+
+    .items-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+      gap: 8px;
+    }
+
+    .items-header span { font-size: 13px; font-weight: 800; color: var(--blue-glow); }
+
+    .btn-add-item {
+      background: rgba(29, 116, 245, 0.24);
+      border: 1px solid var(--blue-glow);
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .product-row {
+      background: rgba(5, 11, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .product-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .product-row-top small { color: var(--blue-glow); font-weight: 700; font-size: 12px; }
+
+    .btn-remove-row {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .subtotal-preview {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .grand-total-box {
+      background: rgba(29, 116, 245, 0.14);
+      border: 1px dashed var(--blue-glow);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grand-total-box span { font-size: 13px; font-weight: 700; }
+    .grand-total-box strong { font-size: 17px; color: var(--white); }
+
+    .btn-save {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .btn-save.income-save {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 5px 18px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-save.expense-save {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 5px 18px rgba(239, 68, 68, 0.4);
+    }
+
+    /* HALAMAN 4: TABEL BUKU KAS OTOMATIS (1 TAHUN / 365 BARIS) */
+    .table-page-card {
+      background: linear-gradient(180deg, rgba(11, 24, 48, 0.96) 0%, rgba(6, 13, 26, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .table-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-title-box h2 {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .table-title-box p {
+      font-size: 12px;
+      color: #93c5fd;
+      margin-top: 3px;
+    }
+
+    .counter-pill {
+      background: rgba(15, 38, 76, 0.95);
+      border: 1px solid var(--blue-glow);
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .table-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: rgba(5, 11, 22, 0.75);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #0d1d38;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--blue-primary);
+      border-color: var(--blue-glow);
+      color: var(--white);
+    }
+
+    .btn-reset-year {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      border: 1px solid #fca5a5;
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .full-alert {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .full-alert.show { display: block; }
+
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(4, 10, 22, 0.92);
+    }
+
+    table.kas-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 13px;
+    }
+
+    table.kas-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0b2147;
+      color: #7dd3fc;
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    table.kas-table tbody td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      color: var(--white);
+      vertical-align: middle;
+    }
+
+    table.kas-table tbody tr:hover {
+      background: rgba(29, 116, 245, 0.1);
+    }
+
+    .badge-type {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-income {
+      background: #ffffff;
+      color: #0b2447;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+    }
+
+    .badge-expense {
+      background: #143366;
+      color: #e2e8f0;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
+    .btn-row-del {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fca5a5;
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .table-empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1d74f5;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Top Bar & Pemilih 4 Bahasa -->
+    <div class="top-bar">
+      <div class="brand-badge">
+        <span class="dollar-icon">$</span>
+        <span>BUKU CASS</span>
+      </div>
+      <div class="lang-box">
+        <label for="langSelect" id="lblLang">Bahasa:</label>
+        <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)">
+          <option value="id" selected>🇮🇩 Indonesia</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="tet">🇹🇱 Tetun</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 1: SELAMAT DATANG ================= -->
+    <section id="page1" class="page active">
+      <div class="welcome-card">
+        <div class="glow-pill" id="p1Badge">SISTEM KEUANGAN OTOMATIS</div>
+        <h1 class="welcome-title" id="p1Title">Selamat Datang di Buku Cass Anda</h1>
+        <p class="welcome-subtitle" id="p1Desc">
+          Catat, pantau, dan kendalikan seluruh arus keuangan usaha Anda secara otomatis, rapi, dan tersimpan aman langsung di HP Anda.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box income-info">
+            <h3 id="p1IncTitle">📈 Apa itu Pemasukan?</h3>
+            <p id="p1IncDesc">
+              Semua uang yang masuk ke usaha Anda dari hasil penjualan produk, panen ternak, makanan, minuman, atau jasa pelanggan.
+            </p>
+          </div>
+
+          <div class="info-box expense-info">
+            <h3 id="p1ExpTitle">📉 Apa itu Pengeluaran?</h3>
+            <p id="p1ExpDesc">
+              Semua biaya yang keluar untuk modal usaha seperti beli pakan, bibit, bahan baku dapur, listrik, gaji, dan perlengkapan.
+            </p>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="p1BtnStart" onclick="goToPage('page2')">
+          Mulai Kelola Bisnis Anda →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 2: PILIH KATEGORI BISNIS ================= -->
+    <section id="page2" class="page">
+      <div class="nav-row-top">
+        <button class="btn-back-small" onclick="goToPage('page1')" id="btnBackHome">
+          ← Kembali ke Beranda
+        </button>
+      </div>
+
+      <div class="section-header">
+        <h2 id="p2Title">Pilih Kategori Bisnis Anda</h2>
+        <p id="p2Desc">
+          Pilih jenis usaha di bawah ini. Setiap bisnis memiliki buku kas tersendiri dan otomatis menghitung pemasukan, pengeluaran, serta keuntungan Anda.
+        </p>
+
+        <div class="global-summary">
+          <div class="sum-mini">
+            <span id="lblGlobalInc">Total Pemasukan</span>
+            <strong class="text-green" id="valGlobalInc">$0.00</strong>
+          </div>
+          <div class="sum-mini">
+            <span id="lblGlobalExp">Total Pengeluaran</span>
+            <strong class="text-red" id="valGlobalExp">$0.00</strong>
+          </div>
+          <div class="sum-mini">
+            <span id="lblGlobalBal">Total Saldo</span>
+            <strong class="text-blue" id="valGlobalBal">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- ================= HALAMAN 3: INPUT PEMASUKAN & PENGELUARAN KATEGORI ================= -->
+    <section id="page3" class="page">
+      <div class="nav-row-top">
+        <button class="btn-back-small" onclick="goToPage('page2')" id="btnBackCat">
+          ← Kategori Bisnis
+        </button>
+        <button class="btn-open-table" onclick="openTablePage()" id="btnOpenTablePage">
+          📊 Tabel Buku Kas (1 Tahun) →
+        </button>
+      </div>
+
+      <div class="biz-banner">
+        <div class="biz-title-row">
+          <div class="biz-title-left">
+            <span id="activeBizIcon">🐷</span>
+            <h2 id="activeBizName">Ternak Babi</h2>
+          </div>
+          <div class="capacity-badge" id="p3CapacityBadge">0 / 365 Baris (1 Tahun)</div>
+        </div>
+
+        <div class="biz-stats">
+          <div class="stat-box">
+            <small id="lblCatInc">Pemasukan</small>
+            <strong class="text-green" id="valCatInc">$0.00</strong>
+          </div>
+          <div class="stat-box">
+            <small id="lblCatExp">Pengeluaran</small>
+            <strong class="text-red" id="valCatExp">$0.00</strong>
+          </div>
+          <div class="stat-box">
+            <small id="lblCatBal">Sisa / Laba</small>
+            <strong class="text-blue" id="valCatBal">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-switch">
+        <button id="tabIncomeBtn" class="tab-btn active-income" onclick="switchTxType('income')">
+          + Pemasukan
+        </button>
+        <button id="tabExpenseBtn" class="tab-btn" onclick="switchTxType('expense')">
+          - Pengeluaran
+        </button>
+      </div>
+
+      <div class="form-card">
+        <h3 id="formTitle">Catat Pemasukan Baru</h3>
+
+        <div class="form-group">
+          <label for="txDate" id="lblTxDate">Tanggal, Bulan & Tahun (Otomatis Kalender)</label>
+          <input type="date" id="txDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label for="txDetail" id="lblTxDetail">Detail Transaksi Pemasukan</label>
+          <input type="text" id="txDetail" class="form-control" placeholder="Contoh: Penjualan tunai ke pembeli / pelanggan restoran" />
+        </div>
+
+        <div class="items-header">
+          <span id="lblProductList">Daftar Produk / Barang (Klik + jika lebih dari 1)</span>
+          <button type="button" class="btn-add-item" id="btnAddRow" onclick="addProductRow()">
+            + Tambah Produk
+          </button>
+        </div>
+
+        <div id="productRowsContainer"></div>
+
+        <div class="grand-total-box">
+          <span id="lblFormTotal">Total Otomatis Transaksi Ini:</span>
+          <strong id="valFormTotal">$0.00</strong>
+        </div>
+
+        <button type="button" id="btnSaveTx" class="btn-save income-save" onclick="saveTransaction()">
+          Simpan Pemasukan Otomatis
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 4: TABEL BUKU KAS OTOMATIS (1 - 365 / 1 TAHUN) ================= -->
+    <section id="page4" class="page">
+      <div class="nav-row-top">
+        <button class="btn-back-small" onclick="goToPage('page3')" id="btnBackToInput">
+          ← Kembali ke Input
+        </button>
+        <button class="btn-back-small" onclick="goToPage('page2')" id="btnBackToCatsFromTable">
+          Semua Kategori
+        </button>
+      </div>
+
+      <div class="table-page-card">
+        <div class="table-top-header">
+          <div class="table-title-box">
+            <h2 id="tblMainTitle">TABEL BUKU KAS OTOMATIS (1 - 365)</h2>
+            <p id="tblSubtitle">Kategori: Ternak Babi • Kapasitas 1 Tahun (365 Baris)</p>
+          </div>
+          <div class="counter-pill" id="tblCounterPill">0 / 365 transaksi terisi</div>
+        </div>
+
+        <div class="biz-stats" style="margin-bottom: 12px;">
+          <div class="stat-box">
+            <small id="lblTblInc">Total Pemasukan</small>
+            <strong class="text-green" id="valTblInc">$0.00</strong>
+          </div>
+          <div class="stat-box">
+            <small id="lblTblExp">Total Pengeluaran</small>
+            <strong class="text-red" id="valTblExp">$0.00</strong>
+          </div>
+          <div class="stat-box">
+            <small id="lblTblBal">Sisa / Laba</small>
+            <strong class="text-blue" id="valTblBal">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="full-alert" id="fullTableAlert">
+          ⚠️ Tabel sudah mencapai batas 365 transaksi (1 Tahun)! Tekan tombol "Reset Ulang Tabel" untuk mengosongkan dan memulai periode baru.
+        </div>
+
+        <div class="table-controls-bar">
+          <div class="filter-group">
+            <button type="button" class="filter-btn active" id="filterAll" onclick="setTableFilter('all')">Semua</button>
+            <button type="button" class="filter-btn" id="filterInc" onclick="setTableFilter('income')">Pemasukan</button>
+            <button type="button" class="filter-btn" id="filterExp" onclick="setTableFilter('expense')">Pengeluaran</button>
+          </div>
+          <button type="button" class="btn-reset-year" id="btnResetYear" onclick="resetCategoryTable()">
+            🔄 Reset Ulang Tabel
+          </button>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="kas-table">
+            <thead>
+              <tr>
+                <th id="thNo">No</th>
+                <th id="thDate">Tanggal</th>
+                <th id="thType">Jenis</th>
+                <th id="thProduct">Produk</th>
+                <th id="thDetail">Detail</th>
+                <th id="thTotal">Total</th>
+                <th id="thAction">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="kasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Tersimpan otomatis!</div>
+
+  <script>
+    const MAX_YEAR_ROWS = 365;
+
+    const TRANSLATIONS = {
+      id: {
+        langLabel: "Bahasa:",
+        p1Badge: "SISTEM KEUANGAN OTOMATIS",
+        p1Title: "Selamat Datang di Buku Cass Anda",
+        p1Desc: "Catat, pantau, dan kendalikan seluruh arus keuangan usaha Anda secara otomatis, rapi, dan tersimpan aman langsung di HP Anda.",
+        p1IncTitle: "📈 Apa itu Pemasukan?",
+        p1IncDesc: "Semua uang yang masuk ke usaha Anda dari hasil penjualan produk, panen ternak, makanan, minuman, atau jasa pelanggan.",
+        p1ExpTitle: "📉 Apa itu Pengeluaran?",
+        p1ExpDesc: "Semua biaya yang keluar untuk modal usaha seperti beli pakan, bibit, bahan baku dapur, listrik, gaji, dan perlengkapan.",
+        p1BtnStart: "Mulai Kelola Bisnis Anda →",
+        btnBackHome: "← Kembali ke Beranda",
+        p2Title: "Pilih Kategori Bisnis Anda",
+        p2Desc: "Pilih jenis usaha di bawah ini. Setiap bisnis memiliki buku kas tersendiri dan otomatis menghitung pemasukan, pengeluaran, serta keuntungan Anda.",
+        lblGlobalInc: "Total Pemasukan",
+        lblGlobalExp: "Total Pengeluaran",
+        lblGlobalBal: "Total Saldo",
+        btnBackCat: "← Kategori Bisnis",
+        btnOpenTablePage: "📊 Tabel Buku Kas (1 Tahun) →",
+        lblCatInc: "Pemasukan",
+        lblCatExp: "Pengeluaran",
+        lblCatBal: "Sisa / Laba",
+        tabIncome: "+ Pemasukan",
+        tabExpense: "- Pengeluaran",
+        formTitleInc: "Catat Pemasukan Baru",
+        formTitleExp: "Catat Pengeluaran Baru",
+        lblTxDate: "Tanggal, Bulan & Tahun (Otomatis Kalender)",
+        lblTxDetailInc: "Detail Transaksi Pemasukan",
+        lblTxDetailExp: "Detail Transaksi Pengeluaran",
+        phDetailInc: "Contoh: Penjualan tunai ke pembeli / pelanggan restoran",
+        phDetailExp: "Contoh: Beli pakan ternak / belanja bahan dapur di pasar",
+        lblProductList: "Daftar Produk / Barang (Klik + jika lebih dari 1)",
+        btnAddRow: "+ Tambah Produk",
+        itemLabel: "Produk / Item",
+        btnRemove: "Hapus",
+        lblProdNameInc: "Produk yang Dijual",
+        lblProdNameExp: "Barang / Kebutuhan yang Dibeli",
+        phProdNameInc: "Contoh: Babi potong / Ayam kampung / Nasi goreng",
+        phProdNameExp: "Contoh: Pakan konsentrat / Beras / Gas elpiji",
+        lblQty: "Jumlah (Qty)",
+        phQty: "Contoh: 5",
+        lblPrice: "Harga per Produk ($)",
+        phPrice: "Contoh: 25.00",
+        lblSubtotal: "Subtotal:",
+        lblFormTotal: "Total Otomatis Transaksi Ini:",
+        btnSaveInc: "Simpan Pemasukan Otomatis",
+        btnSaveExp: "Simpan Pengeluaran Otomatis",
+        btnBackToInput: "← Kembali ke Input",
+        btnBackToCatsFromTable: "Semua Kategori",
+        tblMainTitle: `TABEL BUKU KAS OTOMATIS (1 - ${MAX_YEAR_ROWS})`,
+        tblSubtitlePrefix: "Kategori:",
+        tblSubtitleSuffix: `• Kapasitas 1 Tahun (${MAX_YEAR_ROWS} Baris)`,
+        counterSuffix: "transaksi terisi",
+        capacityBadgeSuffix: `Baris (1 Tahun)`,
+        fullAlertMsg: `⚠️ Tabel sudah penuh (${MAX_YEAR_ROWS} transaksi / 1 Tahun)! Tekan "Reset Ulang Tabel" untuk mengosongkan data lama atau hapus baris tertentu.`,
+        filterAll: "Semua",
+        filterInc: "Pemasukan",
+        filterExp: "Pengeluaran",
+        btnResetYear: "🔄 Reset Ulang Tabel",
+        thNo: "No",
+        thDate: "Tanggal",
+        thType: "Jenis",
+        thProduct: "Produk",
+        thDetail: "Detail",
+        thTotal: "Total",
+        thAction: "Hapus",
+        badgeInc: "PEMASUKAN",
+        badgeExp: "PENGELUARAN",
+        emptyTable: "Belum ada transaksi tercatat di tabel kategori ini.",
+        delRowBtn: "Hapus",
+        toastSaved: "✅ Data tersimpan otomatis ke tabel!",
+        toastDeleted: "🗑️ Baris transaksi dihapus.",
+        toastReset: "🔄 Tabel berhasil direset ulang!",
+        toastInvalid: "⚠️ Mohon isi nama produk, jumlah, dan harga dengan benar!",
+        toastFull: `⚠️ Kapasitas tabel 1 tahun (${MAX_YEAR_ROWS} baris) sudah penuh! Silakan reset ulang tabel dulu.`,
+        confirmDeleteRow: "Hapus baris transaksi ini karena salah isi?",
+        confirmResetTable: "Reset ulang seluruh tabel di kategori bisnis ini? Data yang terhapus tidak bisa dikembalikan.",
+        catBalancePrefix: "Saldo: ",
+        categories: {
+          ternak_babi: "Ternak Babi",
+          ayam_kampung: "Ternak Ayam Kampung",
+          ayam_buras: "Ternak Ayam Buras",
+          ayam_broiler: "Ayam Broiler",
+          ayam_petelur: "Ayam Petelur",
+          ternak_ikan: "Ternak Ikan",
+          restoran: "Restoran",
+          cafe: "Cafe & Kopi",
+          penginapan: "Penginapan / Hotel",
+          toko_kios: "Toko & Kios",
+          pertanian: "Pertanian & Kebun",
+          jasa_umum: "Usaha & Jasa Lainnya"
+        }
+      },
+      en: {
+        langLabel: "Language:",
+        p1Badge: "AUTOMATIC FINANCE SYSTEM",
+        p1Title: "Welcome to Your Buku Cass",
+        p1Desc: "Record, monitor, and control all your business cash flows automatically, neatly, and safely saved directly on your phone.",
+        p1IncTitle: "📈 What is Income?",
+        p1IncDesc: "All money coming into your business from product sales, livestock harvest, food, drinks, or customer services.",
+        p1ExpTitle: "📉 What is Expense?",
+        p1ExpDesc: "All money spent on business costs such as animal feed, seeds, kitchen ingredients, electricity, wages, and supplies.",
+        p1BtnStart: "Start Managing Your Business →",
+        btnBackHome: "← Back to Home",
+        p2Title: "Choose Your Business Category",
+        p2Desc: "Select your business type below. Each business has its own cash book that automatically calculates income, expenses, and profit.",
+        lblGlobalInc: "Total Income",
+        lblGlobalExp: "Total Expense",
+        lblGlobalBal: "Total Balance",
+        btnBackCat: "← Business Categories",
+        btnOpenTablePage: "📊 Cash Book Table (1 Year) →",
+        lblCatInc: "Income",
+        lblCatExp: "Expense",
+        lblCatBal: "Balance / Profit",
+        tabIncome: "+ Income",
+        tabExpense: "- Expense",
+        formTitleInc: "Record New Income",
+        formTitleExp: "Record New Expense",
+        lblTxDate: "Date, Month & Year (Auto Calendar)",
+        lblTxDetailInc: "Income Transaction Details",
+        lblTxDetailExp: "Expense Transaction Details",
+        phDetailInc: "Example: Cash sale to market buyer / regular customer",
+        phDetailExp: "Example: Bought livestock feed / kitchen supplies",
+        lblProductList: "Product / Item List (Click + if more than 1)",
+        btnAddRow: "+ Add Product",
+        itemLabel: "Product / Item",
+        btnRemove: "Remove",
+        lblProdNameInc: "Product Sold",
+        lblProdNameExp: "Item / Supply Purchased",
+        phProdNameInc: "Example: Pig / Free-range chicken / Fried rice",
+        phProdNameExp: "Example: Concentrate feed / Rice / Cooking gas",
+        lblQty: "Quantity (Qty)",
+        phQty: "Example: 5",
+        lblPrice: "Price per Unit ($)",
+        phPrice: "Example: 25.00",
+        lblSubtotal: "Subtotal:",
+        lblFormTotal: "Automatic Total for This Transaction:",
+        btnSaveInc: "Save Income Automatically",
+        btnSaveExp: "Save Expense Automatically",
+        btnBackToInput: "← Back to Input",
+        btnBackToCatsFromTable: "All Categories",
+        tblMainTitle: `AUTOMATIC CASH BOOK TABLE (1 - ${MAX_YEAR_ROWS})`,
+        tblSubtitlePrefix: "Category:",
+        tblSubtitleSuffix: `• 1-Year Capacity (${MAX_YEAR_ROWS} Rows)`,
+        counterSuffix: "entries filled",
+        capacityBadgeSuffix: `Rows (1 Year)`,
+        fullAlertMsg: `⚠️ Table reached ${MAX_YEAR_ROWS} entries (1 Year)! Tap "Reset Table" to clear old entries or delete specific rows.`,
+        filterAll: "All",
+        filterInc: "Income",
+        filterExp: "Expense",
+        btnResetYear: "🔄 Reset Table",
+        thNo: "No",
+        thDate: "Date",
+        thType: "Type",
+        thProduct: "Product",
+        thDetail: "Detail",
+        thTotal: "Total",
+        thAction: "Delete",
+        badgeInc: "INCOME",
+        badgeExp: "EXPENSE",
+        emptyTable: "No transactions recorded in this category table yet.",
+        delRowBtn: "Delete",
+        toastSaved: "✅ Automatically saved to table!",
+        toastDeleted: "🗑️ Row deleted.",
+        toastReset: "🔄 Table has been reset!",
+        toastInvalid: "⚠️ Please fill in product name, quantity, and price properly!",
+        toastFull: `⚠️ 1-year table capacity (${MAX_YEAR_ROWS} rows) is full! Please reset the table first.`,
+        confirmDeleteRow: "Delete this transaction row because of wrong input?",
+        confirmResetTable: "Reset the entire table for this business category? Deleted data cannot be recovered.",
+        catBalancePrefix: "Balance: ",
+        categories: {
+          ternak_babi: "Pig Farming",
+          ayam_kampung: "Native Chicken Farm",
+          ayam_buras: "Free-Range Chicken",
+          ayam_broiler: "Broiler Chicken",
+          ayam_petelur: "Layer Chicken (Eggs)",
+          ternak_ikan: "Fish Farming",
+          restoran: "Restaurant",
+          cafe: "Cafe & Coffee",
+          penginapan: "Inn / Homestay",
+          toko_kios: "Shop & Kiosk",
+          pertanian: "Farming & Garden",
+          jasa_umum: "Other Business & Services"
+        }
+      },
+      pt: {
+        langLabel: "Idioma:",
+        p1Badge: "SISTEMA FINANCEIRO AUTOMÁTICO",
+        p1Title: "Bem-vindo ao Seu Buku Cass",
+        p1Desc: "Registe, acompanhe e controle todo o fluxo financeiro do seu negócio automaticamente e com segurança no seu telemóvel.",
+        p1IncTitle: "📈 O que são Receitas?",
+        p1IncDesc: "Todo o dinheiro que entra no seu negócio através da venda de produtos, criação de animais, comida, bebidas ou serviços.",
+        p1ExpTitle: "📉 O que são Despesas?",
+        p1ExpDesc: "Todos os gastos do negócio como ração animal, sementes, ingredientes de cozinha, eletricidade, salários e materiais.",
+        p1BtnStart: "Começar a Gerir o Negócio →",
+        btnBackHome: "← Voltar ao Início",
+        p2Title: "Escolha a Categoria do Negócio",
+        p2Desc: "Selecione o tipo de negócio abaixo. Cada categoria tem o seu próprio livro de caixa com cálculo automático de receitas e despesas.",
+        lblGlobalInc: "Receita Total",
+        lblGlobalExp: "Despesa Total",
+        lblGlobalBal: "Saldo Total",
+        btnBackCat: "← Categorias",
+        btnOpenTablePage: "📊 Tabela Livro Caixa (1 Ano) →",
+        lblCatInc: "Receitas",
+        lblCatExp: "Despesas",
+        lblCatBal: "Saldo / Lucro",
+        tabIncome: "+ Receitas",
+        tabExpense: "- Despesas",
+        formTitleInc: "Registar Nova Receita",
+        formTitleExp: "Registar Nova Despesa",
+        lblTxDate: "Data, Mês e Ano (Calendário Automático)",
+        lblTxDetailInc: "Detalhes da Transação de Receita",
+        lblTxDetailExp: "Detalhes da Transação de Despesa",
+        phDetailInc: "Exemplo: Venda a dinheiro no mercado / cliente habitual",
+        phDetailExp: "Exemplo: Compra de ração / ingredientes de cozinha",
+        lblProductList: "Lista de Produtos (Clique + se houver mais de 1)",
+        btnAddRow: "+ Adicionar Produto",
+        itemLabel: "Produto / Item",
+        btnRemove: "Remover",
+        lblProdNameInc: "Produto Vendido",
+        lblProdNameExp: "Produto / Material Comprado",
+        phProdNameInc: "Exemplo: Porco / Galinha caipira / Prato feito",
+        phProdNameExp: "Exemplo: Ração / Arroz / Gás de cozinha",
+        lblQty: "Quantidade (Qtd)",
+        phQty: "Exemplo: 5",
+        lblPrice: "Preço por Unidade ($)",
+        phPrice: "Exemplo: 25.00",
+        lblSubtotal: "Subtotal:",
+        lblFormTotal: "Total Automático Desta Transação:",
+        btnSaveInc: "Guardar Receita Automaticamente",
+        btnSaveExp: "Guardar Despesa Automaticamente",
+        btnBackToInput: "← Voltar ao Registo",
+        btnBackToCatsFromTable: "Todas Categorias",
+        tblMainTitle: `TABELA LIVRO CAIXA AUTOMÁTICO (1 - ${MAX_YEAR_ROWS})`,
+        tblSubtitlePrefix: "Categoria:",
+        tblSubtitleSuffix: `• Capacidade 1 Ano (${MAX_YEAR_ROWS} Linhas)`,
+        counterSuffix: "registos preenchidos",
+        capacityBadgeSuffix: `Linhas (1 Ano)`,
+        fullAlertMsg: `⚠️ A tabela atingiu ${MAX_YEAR_ROWS} registos (1 Ano)! Toque em "Reiniciar Tabela" para limpar ou apagar linhas incorretas.`,
+        filterAll: "Todos",
+        filterInc: "Receitas",
+        filterExp: "Despesas",
+        btnResetYear: "🔄 Reiniciar Tabela",
+        thNo: "Nº",
+        thDate: "Data",
+        thType: "Tipo",
+        thProduct: "Produto",
+        thDetail: "Detalhe",
+        thTotal: "Total",
+        thAction: "Apagar",
+        badgeInc: "RECEITA",
+        badgeExp: "DESPESA",
+        emptyTable: "Ainda não existem transações nesta tabela.",
+        delRowBtn: "Apagar",
+        toastSaved: "✅ Guardado automaticamente na tabela!",
+        toastDeleted: "🗑️ Linha apagada.",
+        toastReset: "🔄 Tabela reiniciada com sucesso!",
+        toastInvalid: "⚠️ Preencha o nome do produto, quantidade e preço corretamente!",
+        toastFull: `⚠️ Capacidade de 1 ano (${MAX_YEAR_ROWS} linhas) atingida! Reinicie a tabela primeiro.`,
+        confirmDeleteRow: "Apagar esta linha por erro de preenchimento?",
+        confirmResetTable: "Reiniciar toda a tabela desta categoria? Os dados apagados não podem ser recuperados.",
+        catBalancePrefix: "Saldo: ",
+        categories: {
+          ternak_babi: "Criação de Porcos",
+          ayam_kampung: "Galinha Caipira",
+          ayam_buras: "Galinha Crioula",
+          ayam_broiler: "Frango de Corte",
+          ayam_petelur: "Galinha Poedeira",
+          ternak_ikan: "Piscicultura (Peixes)",
+          restoran: "Restaurante",
+          cafe: "Café & Cafetaria",
+          penginapan: "Pousada / Alojamento",
+          toko_kios: "Loja e Quiosque",
+          pertanian: "Agricultura e Horta",
+          jasa_umum: "Outros Negócios e Serviços"
+        }
+      },
+      tet: {
+        langLabel: "Lian:",
+        p1Badge: "SISTEMA FINANSEIRU AUTOMÁTIKU",
+        p1Title: "Benvindu mai Ita-nia Buku Cass",
+        p1Desc: "Hakerek, kontrola no sura osan tama no osan sai husi ita-nia negósiu ho automátiku, moos no rai seguru iha ita-nia telemovel.",
+        p1IncTitle: "📈 Saida mak Osan Tama?",
+        p1IncDesc: "Osan hotu ne'ebé tama ba ita-nia negósiu husi fa'an produtu, hakiak animál, hahán, hemu ka servisu ba kliente.",
+        p1ExpTitle: "📉 Saida mak Osan Sai?",
+        p1ExpDesc: "Osan hotu ne'ebé hasai ba kapitál negósiu hanesan sosa hahán animál, fini, sasán dapur, eletrisidade no ekipamentu.",
+        p1BtnStart: "Komesa Jere Ita-nia Negósiu →",
+        btnBackHome: "← Fila ba Uma",
+        p2Title: "Hili Kategoria Negósiu",
+        p2Desc: "Hili tipu negósiu iha okos ne'e. Negósiu ida-idak iha nia livru osan rasik no sura automátiku osan tama, osan sai no lukru.",
+        lblGlobalInc: "Total Osan Tama",
+        lblGlobalExp: "Total Osan Sai",
+        lblGlobalBal: "Total Saldu",
+        btnBackCat: "← Kategoria Negósiu",
+        btnOpenTablePage: "📊 Tabela Buku Osan (Tinan 1) →",
+        lblCatInc: "Osan Tama",
+        lblCatExp: "Osan Sai",
+        lblCatBal: "Restu / Lukru",
+        tabIncome: "+ Osan Tama",
+        tabExpense: "- Osan Sai",
+        formTitleInc: "Hakerek Osan Tama Foun",
+        formTitleExp: "Hakerek Osan Sai Foun",
+        lblTxDate: "Data, Fulan & Tinan (Kalendáriu Automátiku)",
+        lblTxDetailInc: "Detallu Transasaun Osan Tama",
+        lblTxDetailExp: "Detallu Transasaun Osan Sai",
+        phDetailInc: "Ezemplu: Fa'an tunai ba kompradór iha merkadu / kliente",
+        phDetailExp: "Ezemplu: Sosa hahán animál / sasán dapur iha merkadu",
+        lblProductList: "Lista Produtu / Sasán (Klik + se liu 1)",
+        btnAddRow: "+ Aumenta Produtu",
+        itemLabel: "Produtu / Sasán",
+        btnRemove: "Hasai",
+        lblProdNameInc: "Produtu ne'ebé Fa'an",
+        lblProdNameExp: "Sasán ne'ebé Sosa",
+        phProdNameInc: "Ezemplu: Fahi / Manu-timor / Etun goreng",
+        phProdNameExp: "Ezemplu: Hahán konsentradu / Foos / Gás",
+        lblQty: "Kuantidade (Hira)",
+        phQty: "Ezemplu: 5",
+        lblPrice: "Presu kada Produtu ($)",
+        phPrice: "Ezemplu: 25.00",
+        lblSubtotal: "Subtotal:",
+        lblFormTotal: "Total Automátiku Transasaun Ne'e:",
+        btnSaveInc: "Rai Osan Tama Automátiku",
+        btnSaveExp: "Rai Osan Sai Automátiku",
+        btnBackToInput: "← Fila ba Hakerek",
+        btnBackToCatsFromTable: "Kategoria Hotu",
+        tblMainTitle: `TABELA BUKU OSAN AUTOMÁTIKU (1 - ${MAX_YEAR_ROWS})`,
+        tblSubtitlePrefix: "Kategoria:",
+        tblSubtitleSuffix: `• Kapasidade Tinan 1 (${MAX_YEAR_ROWS} Liña)`,
+        counterSuffix: "transasaun prienxe ona",
+        capacityBadgeSuffix: `Liña (Tinan 1)`,
+        fullAlertMsg: `⚠️ Tabela nakonu ona (${MAX_YEAR_ROWS} transasaun / Tinan 1)! Hanehan "Reset Ulang Tabela" hodi hamoos ka hasai liña ne'ebé sala.`,
+        filterAll: "Hotu",
+        filterInc: "Osan Tama",
+        filterExp: "Osan Sai",
+        btnResetYear: "🔄 Reset Ulang Tabela",
+        thNo: "Nu.",
+        thDate: "Data",
+        thType: "Tipu",
+        thProduct: "Produtu",
+        thDetail: "Detallu",
+        thTotal: "Total",
+        thAction: "Hamoos",
+        badgeInc: "OSAN TAMA",
+        badgeExp: "OSAN SAI",
+        emptyTable: "Seidauk iha transasaun iha tabela kategoria ne'e.",
+        delRowBtn: "Hamoos",
+        toastSaved: "✅ Rai ona ho automátiku iha tabela!",
+        toastDeleted: "🗑️ Liña hamoos ona.",
+        toastReset: "🔄 Tabela reset foun ona!",
+        toastInvalid: "⚠️ Favór prienxe naran produtu, kuantidade no presu ho loos!",
+        toastFull: `⚠️ Kapasidade tinan 1 (${MAX_YEAR_ROWS} liña) nakonu ona! Favór reset tabela uluk.`,
+        confirmDeleteRow: "Hamoos liña transasaun ne'e tanba sala prienxe?",
+        confirmResetTable: "Reset foun tabela tomak iha kategoria negósiu ne'e? Dadus ne'ebé hamoos labele fila fali.",
+        catBalancePrefix: "Saldu: ",
+        categories: {
+          ternak_babi: "Hakiak Fahi",
+          ayam_kampung: "Hakiak Manu-Timor",
+          ayam_buras: "Hakiak Manu-Buras",
+          ayam_broiler: "Manu Broiler",
+          ayam_petelur: "Manu Tolun",
+          ternak_ikan: "Hakiak Ikan",
+          restoran: "Restaurante",
+          cafe: "Kafé & Hemu",
+          penginapan: "Ospedaajen / Uma Aluga",
+          toko_kios: "Loja & Kioske",
+          pertanian: "Agrikultura & To'os",
+          jasa_umum: "Negósiu & Servisu Seluk"
+        }
+      }
+    };
+
+    const BUSINESS_LIST = [
+      { id: "ternak_babi", icon: "🐷" },
+      { id: "ayam_kampung", icon: "🐓" },
+      { id: "ayam_buras", icon: "🐔" },
+      { id: "ayam_broiler", icon: "🍗" },
+      { id: "ayam_petelur", icon: "🥚" },
+      { id: "ternak_ikan", icon: "🐟" },
+      { id: "restoran", icon: "🍽️" },
+      { id: "cafe", icon: "☕" },
+      { id: "penginapan", icon: "🏨" },
+      { id: "toko_kios", icon: "🏪" },
+      { id: "pertanian", icon: "🌱" },
+      { id: "jasa_umum", icon: "💼" }
+    ];
+
+    const STORAGE_KEY = "buku_cass_data_v2";
+    const LANG_KEY = "buku_cass_lang_v2";
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "id";
+    let currentCategory = "ternak_babi";
+    let currentTxType = "income";
+    let currentTableFilter = "all";
+    let appData = loadStorage();
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.error("Storage error:", e);
+      }
+    }
+
+    function formatMoney(num) {
+      const val = Number(num) || 0;
+      const sign = val < 0 ? "-" : "";
+      return sign + "$" + Math.abs(val).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function goToPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      window.scrollTo(0, 0);
+
+      if (pageId === "page2") {
+        renderCategoryGrid();
+      } else if (pageId === "page3") {
+        updateCategorySummary();
+      } else if (pageId === "page4") {
+        renderCategoryTablePage();
+      }
+    }
+
+    function openTablePage() {
+      currentTableFilter = "all";
+      updateFilterButtons();
+      renderCategoryTablePage();
+      goToPage("page4");
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      applyTranslations();
+      renderCategoryGrid();
+      if (document.getElementById("page3").classList.contains("active")) {
+        openCategory(currentCategory, false);
+      } else if (document.getElementById("page4").classList.contains("active")) {
+        renderCategoryTablePage();
+      }
+    }
+
+    function applyTranslations() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      document.getElementById("langSelect").value = currentLang;
+      document.getElementById("lblLang").textContent = t.langLabel;
+      document.getElementById("p1Badge").textContent = t.p1Badge;
+      document.getElementById("p1Title").textContent = t.p1Title;
+      document.getElementById("p1Desc").textContent = t.p1Desc;
+      document.getElementById("p1IncTitle").textContent = t.p1IncTitle;
+      document.getElementById("p1IncDesc").textContent = t.p1IncDesc;
+      document.getElementById("p1ExpTitle").textContent = t.p1ExpTitle;
+      document.getElementById("p1ExpDesc").textContent = t.p1ExpDesc;
+      document.getElementById("p1BtnStart").textContent = t.p1BtnStart;
+
+      document.getElementById("btnBackHome").textContent = t.btnBackHome;
+      document.getElementById("p2Title").textContent = t.p2Title;
+      document.getElementById("p2Desc").textContent = t.p2Desc;
+      document.getElementById("lblGlobalInc").textContent = t.lblGlobalInc;
+      document.getElementById("lblGlobalExp").textContent = t.lblGlobalExp;
+      document.getElementById("lblGlobalBal").textContent = t.lblGlobalBal;
+
+      document.getElementById("btnBackCat").textContent = t.btnBackCat;
+      document.getElementById("btnOpenTablePage").textContent = t.btnOpenTablePage;
+      document.getElementById("lblCatInc").textContent = t.lblCatInc;
+      document.getElementById("lblCatExp").textContent = t.lblCatExp;
+      document.getElementById("lblCatBal").textContent = t.lblCatBal;
+      document.getElementById("tabIncomeBtn").textContent = t.tabIncome;
+      document.getElementById("tabExpenseBtn").textContent = t.tabExpense;
+      document.getElementById("lblTxDate").textContent = t.lblTxDate;
+      document.getElementById("lblProductList").textContent = t.lblProductList;
+      document.getElementById("btnAddRow").textContent = t.btnAddRow;
+      document.getElementById("lblFormTotal").textContent = t.lblFormTotal;
+
+      document.getElementById("btnBackToInput").textContent = t.btnBackToInput;
+      document.getElementById("btnBackToCatsFromTable").textContent = t.btnBackToCatsFromTable;
+      document.getElementById("tblMainTitle").textContent = t.tblMainTitle;
+      document.getElementById("lblTblInc").textContent = t.lblGlobalInc;
+      document.getElementById("lblTblExp").textContent = t.lblGlobalExp;
+      document.getElementById("lblTblBal").textContent = t.lblCatBal;
+      document.getElementById("fullTableAlert").textContent = t.fullAlertMsg;
+      document.getElementById("filterAll").textContent = t.filterAll;
+      document.getElementById("filterInc").textContent = t.filterInc;
+      document.getElementById("filterExp").textContent = t.filterExp;
+      document.getElementById("btnResetYear").textContent = t.btnResetYear;
+      document.getElementById("thNo").textContent = t.thNo;
+      document.getElementById("thDate").textContent = t.thDate;
+      document.getElementById("thType").textContent = t.thType;
+      document.getElementById("thProduct").textContent = t.thProduct;
+      document.getElementById("thDetail").textContent = t.thDetail;
+      document.getElementById("thTotal").textContent = t.thTotal;
+      document.getElementById("thAction").textContent = t.thAction;
+
+      updateFormModeLabels();
+    }
+
+    function updateFormModeLabels() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const isInc = currentTxType === "income";
+      document.getElementById("formTitle").textContent = isInc ? t.formTitleInc : t.formTitleExp;
+      document.getElementById("lblTxDetail").textContent = isInc ? t.lblTxDetailInc : t.lblTxDetailExp;
+      document.getElementById("txDetail").placeholder = isInc ? t.phDetailInc : t.phDetailExp;
+      document.getElementById("btnSaveTx").textContent = isInc ? t.btnSaveInc : t.btnSaveExp;
+
+      document.querySelectorAll(".product-row").forEach((row, idx) => {
+        row.querySelector(".row-title").textContent = `${t.itemLabel} #${idx + 1}`;
+        const remBtn = row.querySelector(".btn-remove-row");
+        if (remBtn) remBtn.textContent = t.btnRemove;
+        row.querySelector(".lbl-prod-name").textContent = isInc ? t.lblProdNameInc : t.lblProdNameExp;
+        row.querySelector(".inp-prod-name").placeholder = isInc ? t.phProdNameInc : t.phProdNameExp;
+        row.querySelector(".lbl-qty").textContent = t.lblQty;
+        row.querySelector(".inp-qty").placeholder = t.phQty;
+        row.querySelector(".lbl-price").textContent = t.lblPrice;
+        row.querySelector(".inp-price").placeholder = t.phPrice;
+      });
+      recalcFormTotal();
+    }
+
+    function getCategoryStats(catId) {
+      const list = appData[catId] || [];
+      let inc = 0;
+      let exp = 0;
+      list.forEach(tx => {
+        if (tx.type === "income") inc += Number(tx.total) || 0;
+        else exp += Number(tx.total) || 0;
+      });
+      return { inc, exp, bal: inc - exp, count: list.length };
+    }
+
+    function renderCategoryGrid() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+
+      let globalInc = 0;
+      let globalExp = 0;
+
+      BUSINESS_LIST.forEach(biz => {
+        const stats = getCategoryStats(biz.id);
+        globalInc += stats.inc;
+        globalExp += stats.exp;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "cat-card";
+        card.onclick = () => openCategory(biz.id, true);
+
+        card.innerHTML = `
+          <div>
+            <div class="cat-icon">${biz.icon}</div>
+            <div class="cat-name">${t.categories[biz.id]}</div>
+          </div>
+          <div class="cat-balance">${t.catBalancePrefix}${formatMoney(stats.bal)} • ${stats.count}/${MAX_YEAR_ROWS}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("valGlobalInc").textContent = formatMoney(globalInc);
+      document.getElementById("valGlobalExp").textContent = formatMoney(globalExp);
+      document.getElementById("valGlobalBal").textContent = formatMoney(globalInc - globalExp);
+    }
+
+    function openCategory(catId, switchPage = true) {
+      currentCategory = catId;
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const bizObj = BUSINESS_LIST.find(b => b.id === catId) || BUSINESS_LIST[0];
+
+      document.getElementById("activeBizIcon").textContent = bizObj.icon;
+      document.getElementById("activeBizName").textContent = t.categories[catId];
+      document.getElementById("txDate").value = getTodayDateString();
+      document.getElementById("txDetail").value = "";
+
+      const container = document.getElementById("productRowsContainer");
+      container.innerHTML = "";
+      addProductRow();
+
+      updateCategorySummary();
+
+      if (switchPage) {
+        goToPage("page3");
+      }
+    }
+
+    function switchTxType(type) {
+      currentTxType = type;
+      const incBtn = document.getElementById("tabIncomeBtn");
+      const expBtn = document.getElementById("tabExpenseBtn");
+      const saveBtn = document.getElementById("btnSaveTx");
+
+      if (type === "income") {
+        incBtn.className = "tab-btn active-income";
+        expBtn.className = "tab-btn";
+        saveBtn.className = "btn-save income-save";
+      } else {
+        incBtn.className = "tab-btn";
+        expBtn.className = "tab-btn active-expense";
+        saveBtn.className = "btn-save expense-save";
+      }
+
+      updateFormModeLabels();
+    }
+
+    function addProductRow() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const isInc = currentTxType === "income";
+      const container = document.getElementById("productRowsContainer");
+      const index = container.children.length + 1;
+
+      const row = document.createElement("div");
+      row.className = "product-row";
+      row.innerHTML = `
+        <div class="product-row-top">
+          <small class="row-title">${t.itemLabel} #${index}</small>
+          ${index > 1 ? `<button type="button" class="btn-remove-row" onclick="removeProductRow(this)">${t.btnRemove}</button>` : ""}
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="lbl-prod-name">${isInc ? t.lblProdNameInc : t.lblProdNameExp}</label>
+          <input type="text" class="form-control inp-prod-name" placeholder="${isInc ? t.phProdNameInc : t.phProdNameExp}" />
+        </div>
+        <div class="row-2col">
+          <div>
+            <label class="lbl-qty" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">${t.lblQty}</label>
+            <input type="number" inputmode="decimal" min="0" step="any" class="form-control inp-qty" placeholder="${t.phQty}" oninput="recalcFormTotal()" />
+          </div>
+          <div>
+            <label class="lbl-price" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">${t.lblPrice}</label>
+            <input type="number" inputmode="decimal" min="0" step="any" class="form-control inp-price" placeholder="${t.phPrice}" oninput="recalcFormTotal()" />
+          </div>
+        </div>
+        <div class="subtotal-preview">${t.lblSubtotal} <span class="row-sub">$0.00</span></div>
+      `;
+
+      container.appendChild(row);
+      recalcFormTotal();
+    }
+
+    function removeProductRow(btn) {
+      const row = btn.closest(".product-row");
+      if (row) row.remove();
+      updateFormModeLabels();
+    }
+
+    function recalcFormTotal() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      let grandTotal = 0;
+
+      document.querySelectorAll(".product-row").forEach(row => {
+        const qty = parseFloat(row.querySelector(".inp-qty").value) || 0;
+        const price = parseFloat(row.querySelector(".inp-price").value) || 0;
+        const sub = qty * price;
+        grandTotal += sub;
+        row.querySelector(".subtotal-preview").innerHTML = `${t.lblSubtotal} <span class="row-sub">${formatMoney(sub)}</span>`;
+      });
+
+      document.getElementById("valFormTotal").textContent = formatMoney(grandTotal);
+    }
+
+    function saveTransaction() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      if (!appData[currentCategory]) appData[currentCategory] = [];
+
+      if (appData[currentCategory].length >= MAX_YEAR_ROWS) {
+        showToast(t.toastFull);
+        return;
+      }
+
+      const dateVal = document.getElementById("txDate").value || getTodayDateString();
+      const detailVal = document.getElementById("txDetail").value.trim();
+
+      const items = [];
+      let grandTotal = 0;
+
+      document.querySelectorAll(".product-row").forEach(row => {
+        const name = row.querySelector(".inp-prod-name").value.trim();
+        const qty = parseFloat(row.querySelector(".inp-qty").value) || 0;
+        const price = parseFloat(row.querySelector(".inp-price").value) || 0;
+
+        if (name && qty > 0 && price >= 0) {
+          const subtotal = qty * price;
+          items.push({ name, qty, price, subtotal });
+          grandTotal += subtotal;
+        }
+      });
+
+      if (items.length === 0) {
+        showToast(t.toastInvalid);
+        return;
+      }
+
+      appData[currentCategory].push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        type: currentTxType,
+        date: dateVal,
+        detail: detailVal || "-",
+        items,
+        total: grandTotal
+      });
+
+      saveStorage();
+      updateCategorySummary();
+
+      document.getElementById("txDate").value = getTodayDateString();
+      document.getElementById("txDetail").value = "";
+      const container = document.getElementById("productRowsContainer");
+      container.innerHTML = "";
+      addProductRow();
+
+      showToast(t.toastSaved);
+    }
+
+    function updateCategorySummary() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const stats = getCategoryStats(currentCategory);
+      document.getElementById("valCatInc").textContent = formatMoney(stats.inc);
+      document.getElementById("valCatExp").textContent = formatMoney(stats.exp);
+      document.getElementById("valCatBal").textContent = formatMoney(stats.bal);
+      document.getElementById("p3CapacityBadge").textContent = `${stats.count} / ${MAX_YEAR_ROWS} ${t.capacityBadgeSuffix}`;
+    }
+
+    function setTableFilter(filterType) {
+      currentTableFilter = filterType;
+      updateFilterButtons();
+      renderCategoryTablePage();
+    }
+
+    function updateFilterButtons() {
+      document.getElementById("filterAll").classList.toggle("active", currentTableFilter === "all");
+      document.getElementById("filterInc").classList.toggle("active", currentTableFilter === "income");
+      document.getElementById("filterExp").classList.toggle("active", currentTableFilter === "expense");
+    }
+
+    function renderCategoryTablePage() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      const bizObj = BUSINESS_LIST.find(b => b.id === currentCategory) || BUSINESS_LIST[0];
+      const allTx = appData[currentCategory] || [];
+      const stats = getCategoryStats(currentCategory);
+
+      document.getElementById("tblSubtitle").textContent =
+        `${t.tblSubtitlePrefix} ${bizObj.icon} ${t.categories[currentCategory]} ${t.tblSubtitleSuffix}`;
+      document.getElementById("tblCounterPill").textContent =
+        `${allTx.length} / ${MAX_YEAR_ROWS} ${t.counterSuffix}`;
+
+      document.getElementById("valTblInc").textContent = formatMoney(stats.inc);
+      document.getElementById("valTblExp").textContent = formatMoney(stats.exp);
+      document.getElementById("valTblBal").textContent = formatMoney(stats.bal);
+
+      document.getElementById("fullTableAlert").classList.toggle("show", allTx.length >= MAX_YEAR_ROWS);
+
+      const tbody = document.getElementById("kasTableBody");
+      const filteredTx = allTx.filter(tx => {
+        if (currentTableFilter === "all") return true;
+        return tx.type === currentTableFilter;
+      });
+
+      if (filteredTx.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="table-empty">${t.emptyTable}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredTx.map((tx, idx) => {
+        const isInc = tx.type === "income";
+        const badgeClass = isInc ? "badge-income" : "badge-expense";
+        const badgeText = isInc ? t.badgeInc : t.badgeExp;
+        const sign = isInc ? "+" : "-";
+        const totalColor = isInc ? "text-green" : "text-red";
+
+        const productText = (tx.items || []).map(it =>
+          `${escapeHtml(it.name)} (${it.qty} × ${formatMoney(it.price)})`
+        ).join(", ");
+
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td style="white-space:nowrap;">${escapeHtml(tx.date)}</td>
+            <td><span class="badge-type ${badgeClass}">${badgeText}</span></td>
+            <td>${productText}</td>
+            <td>${escapeHtml(tx.detail || "-")}</td>
+            <td class="${totalColor}" style="font-weight:800;white-space:nowrap;">${sign}${formatMoney(tx.total)}</td>
+            <td>
+              <button type="button" class="btn-row-del" onclick="deleteTableRow(${tx.id})">${t.delRowBtn}</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function deleteTableRow(txId) {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      if (!confirm(t.confirmDeleteRow)) return;
+      if (!appData[currentCategory]) return;
+
+      appData[currentCategory] = appData[currentCategory].filter(tx => tx.id !== txId);
+      saveStorage();
+      updateCategorySummary();
+      renderCategoryTablePage();
+      showToast(t.toastDeleted);
+    }
+
+    function resetCategoryTable() {
+      const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+      if (!confirm(t.confirmResetTable)) return;
+
+      appData[currentCategory] = [];
+      saveStorage();
+      updateCategorySummary();
+      renderCategoryTablePage();
+      showToast(t.toastReset);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    (function initBackgroundAnimation() {
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const coins = Array.from({ length: 18 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 10 + Math.random() * 8,
+        speedY: 0.7 + Math.random() * 1.3,
+        spin: Math.random() * Math.PI * 2,
+        spinSpeed: 0.03 + Math.random() * 0.04
+      }));
+
+      const dollars = Array.from({ length: 8 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 26 + Math.random() * 24,
+        speedY: -0.35 - Math.random() * 0.45,
+        pulse: Math.random() * Math.PI * 2
+      }));
+
+      let waveOffset = 0;
+
+      function drawChartWave() {
+        ctx.save();
+        ctx.beginPath();
+        const baseY = height * 0.72;
+        ctx.moveTo(0, height);
+
+        for (let x = 0; x <= width; x += 16) {
+          const y = baseY
+            - Math.sin((x + waveOffset) * 0.012) * 38
+            - Math.cos((x - waveOffset * 0.7) * 0.025) * 22
+            - (x / width) * 90;
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, baseY - 140, 0, height);
+        grad.addColorStop(0, "rgba(29, 116, 245, 0.22)");
+        grad.addColorStop(1, "rgba(5, 10, 20, 0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 16) {
+          const y = baseY
+            - Math.sin((x + waveOffset) * 0.012) * 38
+            - Math.cos((x - waveOffset * 0.7) * 0.025) * 22
+            - (x / width) * 90;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.lineWidth = 2.2;
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 12;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawDollars() {
+        dollars.forEach(d => {
+          d.y += d.speedY;
+          d.pulse += 0.05;
+          if (d.y < -50) {
+            d.y = height + 50;
+            d.x = Math.random() * width;
+          }
+
+          const alpha = 0.28 + Math.sin(d.pulse) * 0.18;
+          ctx.save();
+          ctx.font = `900 ${d.size}px sans-serif`;
+          ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 18;
+          ctx.fillText("$", d.x, d.y);
+          ctx.restore();
+        });
+      }
+
+      function drawCoins() {
+        coins.forEach(c => {
+          c.y += c.speedY;
+          c.spin += c.spinSpeed;
+          if (c.y > height + 30) {
+            c.y = -30;
+            c.x = Math.random() * width;
+          }
+
+          const scaleX = Math.max(0.25, Math.abs(Math.cos(c.spin)));
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.scale(scaleX, 1);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.26)";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.65)";
+          ctx.shadowColor = "#fbbf24";
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+          ctx.font = `bold ${Math.round(c.r)}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("$", 0, 1);
+
+          ctx.restore();
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        waveOffset += 1.6;
+        drawChartWave();
+        drawDollars();
+        drawCoins();
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    applyTranslations();
+    renderCategoryGrid();
+  </script>
+</body>
+</html>
